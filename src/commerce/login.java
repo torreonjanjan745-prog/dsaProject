@@ -38,6 +38,7 @@ public class login extends javax.swing.JFrame {
         jCheckBox1 = new javax.swing.JCheckBox();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
 
         jLabel1.setText("jLabel1");
 
@@ -56,7 +57,7 @@ public class login extends javax.swing.JFrame {
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 145, -1, -1));
 
         userTxt.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        getContentPane().add(userTxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 90, 248, 30));
+        getContentPane().add(userTxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(128, 90, 240, 30));
         getContentPane().add(userPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(128, 142, 240, 30));
 
         jButton1.setBackground(new java.awt.Color(0, 102, 255));
@@ -88,6 +89,10 @@ public class login extends javax.swing.JFrame {
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/LOGS.jpg"))); // NOI18N
         getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 400, 330));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/usesd.png"))); // NOI18N
+        jLabel7.setText("jLabel7");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 100, 60, 20));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -140,6 +145,7 @@ public class login extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JTextField userPassword;
     private javax.swing.JTextField userTxt;
     // End of variables declaration//GEN-END:variables

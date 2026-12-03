@@ -1,33 +1,56 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package commerce;
-
-/**
- *
- * @author Samsung
- */
-public class sHOP extends javax.swing.JFrame {
-
-    /**
-     * Creates new form sHOP
-     */
+  package commerce;
+   import java.awt.Color;
+import java.awt.Font;
+import java.awt.Point;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.JLayeredPane;
+import javax.swing.Timer;
+       public class sHOP extends javax.swing.JFrame {
+           private int cartCount = 0;
+    
+    private JLabel cartBadge;
+    
+    
+    
     public sHOP() {
         initComponents();
-    }
-        public class ProductDetailForm extends javax.swing.JFrame {
-        }
-   
+        setLocationRelativeTo(null);
+        setVisible(true);
+        
+        cartBadge = new JLabel("0", SwingConstants.CENTER);
+        cartBadge.setOpaque(true);
+        cartBadge.setBackground(Color.BLACK);
+        cartBadge.setForeground(Color.WHITE);
+        cartBadge.setFont(new Font("Arial", Font.BOLD, 14));
+        cartBadge.setSize(50, 50);
+        cartBadge.setVisible(false);
+
+        this.getLayeredPane().add(
+            cartBadge,
+            JLayeredPane.POPUP_LAYER
+        );
     
 
-   
-   
-  
- 
 
-   
+    
+    
+        
+    
+        public class ProductDetailForm extends javax.swing.JFrame {
+          
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -39,6 +62,7 @@ public class sHOP extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         txtProduct1 = new javax.swing.JLabel();
+        flyingLabel = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
@@ -46,7 +70,7 @@ public class sHOP extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnAddToCart = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         txtProduct = new javax.swing.JLabel();
         txtSeller1 = new javax.swing.JLabel();
@@ -66,6 +90,10 @@ public class sHOP extends javax.swing.JFrame {
         jButton7 = new javax.swing.JButton();
         jButton8 = new javax.swing.JButton();
         jLabel22 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -73,7 +101,7 @@ public class sHOP extends javax.swing.JFrame {
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
-        jPanel1.setBackground(new java.awt.Color(255, 153, 153));
+        jPanel1.setBackground(new java.awt.Color(255, 0, 0));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/cart2 (2).png"))); // NOI18N
@@ -82,17 +110,17 @@ public class sHOP extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 102));
         jLabel3.setText("Everything You Need Is Here To Our Shop");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, 380, -1));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 380, -1));
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/cart2 (2).png"))); // NOI18N
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 10, -1, 100));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 20, -1, 100));
 
-        jLabel1.setBackground(new java.awt.Color(255, 153, 153));
+        jLabel1.setBackground(new java.awt.Color(204, 0, 0));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/bags.png"))); // NOI18N
         jLabel1.setText("WELCOME TO OUR SHOP");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, -20, 1370, 140));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1370, 130));
 
         txtProduct1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtProduct1.setForeground(new java.awt.Color(255, 255, 255));
@@ -102,6 +130,11 @@ public class sHOP extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jPanel1);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-30, 0, 1400, 130));
+
+        flyingLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        flyingLabel.setForeground(new java.awt.Color(255, 255, 255));
+        flyingLabel.setText("1");
+        getContentPane().add(flyingLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1066, 12, 30, 30));
 
         jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
@@ -138,17 +171,17 @@ public class sHOP extends javax.swing.JFrame {
         });
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 299, 231, 57));
 
-        jButton2.setBackground(new java.awt.Color(51, 51, 255));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
-        jButton2.setText("ADD TO CART ");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        btnAddToCart.setBackground(new java.awt.Color(51, 51, 255));
+        btnAddToCart.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnAddToCart.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddToCart.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
+        btnAddToCart.setText("ADD TO CART ");
+        btnAddToCart.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AddToCartPerformed(evt);
+                btnAddToCartPerformed(evt);
             }
         });
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 367, 231, 60));
+        jPanel2.add(btnAddToCart, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 367, 230, 60));
 
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/jeans1 (2).png"))); // NOI18N
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(404, 45, -1, -1));
@@ -181,7 +214,7 @@ public class sHOP extends javax.swing.JFrame {
         jButton4.setText("ADD TO CART ");
         jButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AddToCartPerformed(evt);
+                btnAddToCartPerformed(evt);
             }
         });
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 370, 231, 57));
@@ -222,7 +255,7 @@ public class sHOP extends javax.swing.JFrame {
         jButton6.setText("ADD TO CART ");
         jButton6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AddToCartPerformed(evt);
+                btnAddToCartPerformed(evt);
             }
         });
         jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(372, 367, 231, 57));
@@ -267,7 +300,7 @@ public class sHOP extends javax.swing.JFrame {
         jButton8.setText("ADD TO CART ");
         jButton8.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AddToCartPerformed(evt);
+                btnAddToCartPerformed(evt);
             }
         });
         jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 370, 231, 57));
@@ -277,6 +310,18 @@ public class sHOP extends javax.swing.JFrame {
         jLabel22.setText("PRODUCT ID : 1140001");
         jPanel2.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(404, 232, -1, -1));
 
+        jLabel10.setText("jLabel10");
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 390, -1, -1));
+
+        jLabel11.setText("flyingLabel1");
+        jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 390, -1, -1));
+
+        jLabel12.setText("flyingLabel1");
+        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 380, -1, -1));
+
+        jLabel23.setText("jLabel23");
+        jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 380, -1, -1));
+
         jScrollPane2.setViewportView(jPanel2);
 
         getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 130, 1350, 750));
@@ -285,19 +330,112 @@ public class sHOP extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void OrderButtonPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OrderButtonPerformed
-     order order = new order("T-SHIRT", "1120001", "JHANJHAN G TORREON");
-      order order = new order("T-SHIRT", "1120001", "JHANJHAN G TORREON");
-order.setVisible(true);
+     order order = new order(
+            "T-SHIRT",
+            "1120001",
+            "JHANJHAN G TORREON"
+        );
+
+        order.setVisible(true);
+    
+
+
+    
+
+        
+
     }//GEN-LAST:event_OrderButtonPerformed
  
-    private void AddToCartPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddToCartPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AddToCartPerformed
+    private void btnAddToCartPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCartPerformed
+   cartCount++;
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
+        // 1. FLYING NUMBER
+        JLabel flyingLabel = new JLabel("1", SwingConstants.CENTER);
+        flyingLabel.setOpaque(true);
+        flyingLabel.setBackground(new Color(0, 0, 0));
+        flyingLabel.setForeground(Color.WHITE);
+        flyingLabel.setFont(new Font("Arial", Font.BOLD, 34));
+        flyingLabel.setSize(50, 58);
+
+        // START POSITION
+        Point start = btnAddToCart.getLocationOnScreen();
+        Point frameLoc = this.getLocationOnScreen();
+
+        int startX = start.x - frameLoc.x;
+        int startY = start.y - frameLoc.y;
+
+        // CART ICON POSITION
+        Point end = jLabel4.getLocationOnScreen();
+
+        int endX = end.x - frameLoc.x + 20;
+        int endY = end.y - frameLoc.y - 10;
+
+        flyingLabel.setLocation(startX, startY);
+
+        this.getLayeredPane().add(
+            flyingLabel,
+            JLayeredPane.POPUP_LAYER
+        );
+
+        // 2. FLYING ANIMATION
+        javax.swing.Timer timer = new javax.swing.Timer(10, null);
+
+        final int[] step = {0};
+        final int totalSteps = 40;
+
+        timer.addActionListener(e -> {
+
+            step[0]++;
+
+            double progress = (double) step[0] / totalSteps;
+
+            int x = (int) (
+                startX + (endX - startX) * progress
+            );
+
+            int y = (int) (
+                startY + (endY - startY) * progress
+                - Math.sin(progress * Math.PI) * 100
+            );
+
+            flyingLabel.setLocation(x, y);
+
+            // 3. ARRIVED AT CART
+            if (step[0] >= totalSteps) {
+
+                timer.stop();
+
+                // REMOVE FLYING NUMBER
+                this.getLayeredPane().remove(flyingLabel);
+
+                // UPDATE SAME CART BADGE
+                cartBadge.setText(String.valueOf(cartCount));
+
+                cartBadge.setLocation(endX, endY);
+                cartBadge.setVisible(true);
+
+                this.getLayeredPane().setLayer(
+                    cartBadge,
+                    JLayeredPane.POPUP_LAYER
+                );
+
+                this.getLayeredPane().repaint();
+            }
+        });
+
+        timer.start();
+    
+
+     
+ 
+  
+
+       
+  
+  
+    }//GEN-LAST:event_btnAddToCartPerformed
+       
+       public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -327,11 +465,12 @@ order.setVisible(true);
                 new sHOP().setVisible(true);
             }
         });
-    }
-
+       }
+  
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddToCart;
+    private javax.swing.JLabel flyingLabel;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
@@ -339,6 +478,9 @@ order.setVisible(true);
     private javax.swing.JButton jButton7;
     private javax.swing.JButton jButton8;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
@@ -350,6 +492,7 @@ order.setVisible(true);
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
