@@ -7,14 +7,15 @@
  import javax.swing.JLayeredPane;
  import javax.swing.Timer;
  import javax.swing.JOptionPane;
-         public class sHOP extends javax.swing.JFrame {
-           private int cartCount = 0;
+  public class sHOP extends javax.swing.JFrame {
+   private int cartCount = 0;
     
     private JLabel cartBadge;
     public sHOP() {
         initComponents();
         setLocationRelativeTo(null);
         setVisible(true);
+        database.connect();
         
         cartBadge = new JLabel("0", SwingConstants.CENTER);
         cartBadge.setOpaque(true);
@@ -29,19 +30,8 @@
             JLayeredPane.POPUP_LAYER
         );
     }
-         public class ProductDetailForm extends javax.swing.JFrame {
-          
+         public class ProductDetailForm extends javax.swing.JFrame { 
         }
-       
-        
-        
-        
-        
-        
-        
-        
-        
-        
         
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -113,7 +103,6 @@
         jButton13 = new javax.swing.JButton();
         jButton14 = new javax.swing.JButton();
         btnAddToCart1 = new javax.swing.JButton();
-        btnAddToCart2 = new javax.swing.JButton();
         btnAddToCart3 = new javax.swing.JButton();
         btnAddToCart4 = new javax.swing.JButton();
         jLabel25 = new javax.swing.JLabel();
@@ -133,13 +122,14 @@
         jLabel42 = new javax.swing.JLabel();
         txtSeller8 = new javax.swing.JLabel();
         jButton15 = new javax.swing.JButton();
-        btnAddToCart7 = new javax.swing.JButton();
         jLabel44 = new javax.swing.JLabel();
         jLabel43 = new javax.swing.JLabel();
         jLabel45 = new javax.swing.JLabel();
         txtSeller9 = new javax.swing.JLabel();
         jButton16 = new javax.swing.JButton();
-        btnAddToCart8 = new javax.swing.JButton();
+        btnAddToCart9 = new javax.swing.JButton();
+        btnAddToCart10 = new javax.swing.JButton();
+        btnAddToCart11 = new javax.swing.JButton();
 
         jScrollPane4.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
         jScrollPane4.setToolTipText("");
@@ -198,28 +188,28 @@
 
         jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-        jScrollPane2.setPreferredSize(new java.awt.Dimension(1321, 2000));
+        jScrollPane2.setPreferredSize(new java.awt.Dimension(1321, 4000));
 
         jPanel2.setBackground(new java.awt.Color(0, 0, 0));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/sirts.jpg"))); // NOI18N
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(39, 31, -1, -1));
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("PRODUCT NAME : BASKETBALL SHOES");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 200, -1, -1));
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 180, -1, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("PRODUCT ID : 1160001");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 230, -1, -1));
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 210, -1, -1));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setText("SELLER NAME : JHANJHAN G TORREON");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 260, -1, -1));
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 240, -1, -1));
 
         jButton1.setBackground(new java.awt.Color(204, 153, 0));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -230,7 +220,7 @@
                 OrderButtonPerformanced(evt);
             }
         });
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 299, 231, 57));
+        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, 231, 60));
 
         btnAddToCart.setBackground(new java.awt.Color(51, 51, 255));
         btnAddToCart.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -242,15 +232,15 @@
                 btnAddToCartPerformed(evt);
             }
         });
-        jPanel2.add(btnAddToCart, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 800, 230, 60));
+        jPanel2.add(btnAddToCart, new org.netbeans.lib.awtextra.AbsoluteConstraints(1050, 790, 230, 60));
 
         jeansTxt.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/jeans1 (2).png"))); // NOI18N
-        jPanel2.add(jeansTxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(404, 45, -1, -1));
+        jPanel2.add(jeansTxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 10, -1, -1));
 
         txtProduct.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtProduct.setForeground(new java.awt.Color(255, 255, 255));
         txtProduct.setText("PRODUCT NAME : T-SHIRT");
-        jPanel2.add(txtProduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(37, 206, -1, -1));
+        jPanel2.add(txtProduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 180, -1, -1));
 
         txtSeller1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller1.setForeground(new java.awt.Color(255, 255, 255));
@@ -267,25 +257,25 @@
                 btnAddToCartPerformed(evt);
             }
         });
-        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 370, 231, 57));
+        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 360, 220, 60));
 
         jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/cap4.png"))); // NOI18N
-        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 40, -1, -1));
+        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 10, -1, -1));
 
         txtJeans.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtJeans.setForeground(new java.awt.Color(255, 255, 255));
         txtJeans.setText("PRODUCT NAME : JEANS");
-        jPanel2.add(txtJeans, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 200, -1, -1));
+        jPanel2.add(txtJeans, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 180, -1, -1));
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(255, 255, 255));
         jLabel15.setText("PRODUCT ID : 1150001");
-        jPanel2.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 230, -1, -1));
+        jPanel2.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 210, -1, -1));
 
         jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel16.setForeground(new java.awt.Color(255, 255, 255));
         jLabel16.setText("SELLER NAME : JHANJHAN G TORREON");
-        jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 260, -1, -1));
+        jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 240, -1, -1));
 
         jButton6.setBackground(new java.awt.Color(51, 51, 255));
         jButton6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -297,29 +287,29 @@
                 btnAddToCartPerformed(evt);
             }
         });
-        jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(372, 367, 231, 57));
+        jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 357, 231, 60));
 
         jLabel17.setText("jLabel17");
         jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(1184, 78, -1, -1));
 
         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/shoes.png"))); // NOI18N
         jLabel18.setText("jLabel18");
-        jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(1080, 20, -1, -1));
+        jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 10, -1, 160));
 
         jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel19.setForeground(new java.awt.Color(255, 255, 255));
         jLabel19.setText("PRODUCT NAME : CAP");
-        jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 200, -1, -1));
+        jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 180, -1, -1));
 
         jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(255, 255, 255));
         jLabel20.setText("PRODUCT ID : 1150001");
-        jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 230, -1, -1));
+        jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 210, -1, -1));
 
         jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(255, 255, 255));
         jLabel21.setText("SELLER NAME : JHANJHAN G TORREON");
-        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 260, -1, -1));
+        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 240, -1, -1));
 
         jButton8.setBackground(new java.awt.Color(51, 51, 255));
         jButton8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -331,12 +321,12 @@
                 btnAddToCartPerformed(evt);
             }
         });
-        jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 370, 231, 57));
+        jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 360, 231, 60));
 
         jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel22.setForeground(new java.awt.Color(255, 255, 255));
         jLabel22.setText("PRODUCT ID : 1140001");
-        jPanel2.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 230, -1, -1));
+        jPanel2.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 210, -1, -1));
 
         jLabel10.setText("jLabel10");
         jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 390, -1, -1));
@@ -359,7 +349,7 @@
                 jeansActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 300, 230, 60));
+        jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 280, 230, 60));
 
         jButton5.setBackground(new java.awt.Color(255, 153, 0));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -370,7 +360,7 @@
                 SapatosPerformed(evt);
             }
         });
-        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 300, 220, 60));
+        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 280, 220, 60));
 
         jButton3.setBackground(new java.awt.Color(204, 153, 0));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -381,7 +371,7 @@
                 CapActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 300, 220, 60));
+        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 280, 220, 60));
 
         jButton7.setBackground(new java.awt.Color(204, 153, 0));
         jButton7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -395,7 +385,7 @@
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 1190, 220, 60));
 
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/medjas.png"))); // NOI18N
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, -1, -1));
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 460, -1, -1));
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(255, 255, 255));
@@ -411,7 +401,7 @@
         txtSeller2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller2.setForeground(new java.awt.Color(255, 255, 255));
         txtSeller2.setText("SELLER NAME : JHANJHAN G TORREON");
-        jPanel2.add(txtSeller2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 258, -1, -1));
+        jPanel2.add(txtSeller2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 240, -1, -1));
 
         jLabel26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/kops (2).png"))); // NOI18N
         jPanel2.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 450, 240, 140));
@@ -438,22 +428,22 @@
         jPanel2.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(1050, 720, 240, 60));
 
         jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/polo3.png"))); // NOI18N
-        jPanel2.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 440, 180, 160));
+        jPanel2.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 440, 180, 160));
 
         jLabel29.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel29.setForeground(new java.awt.Color(255, 255, 255));
         jLabel29.setText("PRODUCT NAME : SUCKS ");
-        jPanel2.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 600, -1, -1));
+        jPanel2.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 620, -1, -1));
 
         jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel31.setForeground(new java.awt.Color(255, 255, 255));
         jLabel31.setText("PRODUCT ID: 211222");
-        jPanel2.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 630, -1, -1));
+        jPanel2.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 650, -1, -1));
 
         txtSeller4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller4.setForeground(new java.awt.Color(255, 255, 255));
         txtSeller4.setText("SELLER NAME : ANNIEL VALLADOLID ");
-        jPanel2.add(txtSeller4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 660, -1, -1));
+        jPanel2.add(txtSeller4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 680, -1, -1));
 
         jLabel32.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/colored2.png"))); // NOI18N
         jPanel2.add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(1080, 440, 190, 180));
@@ -461,23 +451,28 @@
         jLabel33.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel33.setForeground(new java.awt.Color(255, 255, 255));
         jLabel33.setText("PRODUCT NAME : SUCKS ");
-        jPanel2.add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 610, -1, -1));
+        jPanel2.add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 620, -1, -1));
 
         jLabel34.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel34.setForeground(new java.awt.Color(255, 255, 255));
         jLabel34.setText("PRODUCT ID: 234211222");
-        jPanel2.add(jLabel34, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 640, -1, -1));
+        jPanel2.add(jLabel34, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 650, -1, -1));
 
         txtSeller5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller5.setForeground(new java.awt.Color(255, 255, 255));
         txtSeller5.setText("SELLER NAME : ANNIEL VALLADOLID ");
-        jPanel2.add(txtSeller5, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 670, -1, -1));
+        jPanel2.add(txtSeller5, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 680, -1, -1));
 
         jButton13.setBackground(new java.awt.Color(204, 153, 0));
         jButton13.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton13.setForeground(new java.awt.Color(255, 255, 255));
         jButton13.setText("ORDER NOW ");
-        jPanel2.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 720, 220, 60));
+        jButton13.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                kopsBtnActinPerformedo(evt);
+            }
+        });
+        jPanel2.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 720, 230, 60));
 
         jButton14.setBackground(new java.awt.Color(204, 153, 0));
         jButton14.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -495,19 +490,7 @@
                 btnAddToCart1Performed(evt);
             }
         });
-        jPanel2.add(btnAddToCart1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 367, 230, 60));
-
-        btnAddToCart2.setBackground(new java.awt.Color(51, 51, 255));
-        btnAddToCart2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnAddToCart2.setForeground(new java.awt.Color(255, 255, 255));
-        btnAddToCart2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
-        btnAddToCart2.setText("ADD TO CART ");
-        btnAddToCart2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAddToCart2Performed(evt);
-            }
-        });
-        jPanel2.add(btnAddToCart2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1010, 1270, 230, 60));
+        jPanel2.add(btnAddToCart1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 360, 230, 60));
 
         btnAddToCart3.setBackground(new java.awt.Color(51, 51, 255));
         btnAddToCart3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -519,7 +502,7 @@
                 btnAddToCart3Performed(evt);
             }
         });
-        jPanel2.add(btnAddToCart3, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 800, 230, 60));
+        jPanel2.add(btnAddToCart3, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 790, 230, 60));
 
         btnAddToCart4.setBackground(new java.awt.Color(51, 51, 255));
         btnAddToCart4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -531,25 +514,25 @@
                 btnAddToCart4Performed(evt);
             }
         });
-        jPanel2.add(btnAddToCart4, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 800, 230, 60));
+        jPanel2.add(btnAddToCart4, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 790, 230, 60));
 
         jLabel25.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/helmet1.png"))); // NOI18N
-        jPanel2.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 920, 180, 160));
+        jPanel2.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 900, 180, 160));
 
         jLabel35.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel35.setForeground(new java.awt.Color(255, 255, 255));
         jLabel35.setText("PRODUCT NAME : SUCKS ");
-        jPanel2.add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 600, -1, -1));
+        jPanel2.add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 620, -1, -1));
 
         jLabel36.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel36.setForeground(new java.awt.Color(255, 255, 255));
         jLabel36.setText("PRODUCT ID: 211222");
-        jPanel2.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 630, -1, -1));
+        jPanel2.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 650, -1, -1));
 
         txtSeller6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller6.setForeground(new java.awt.Color(255, 255, 255));
         txtSeller6.setText("SELLER NAME : ANNIEL VALLADOLID ");
-        jPanel2.add(txtSeller6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 660, -1, -1));
+        jPanel2.add(txtSeller6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 680, -1, -1));
 
         jButton11.setBackground(new java.awt.Color(204, 153, 0));
         jButton11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -557,7 +540,7 @@
         jButton11.setText("ORDER NOW ");
         jButton11.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton11ActionPerformed(evt);
+                SUCKSBTNACTIONPERFORMED(evt);
             }
         });
         jPanel2.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 720, 220, 60));
@@ -572,26 +555,26 @@
                 btnAddToCart5Performed(evt);
             }
         });
-        jPanel2.add(btnAddToCart5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 800, 230, 60));
+        jPanel2.add(btnAddToCart5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 790, 230, 60));
 
         jLabel37.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/carbs2.png"))); // NOI18N
         jLabel37.setText("jLabel37");
-        jPanel2.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 900, -1, -1));
+        jPanel2.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 890, -1, -1));
 
         jLabel38.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel38.setForeground(new java.awt.Color(255, 255, 255));
         jLabel38.setText("PRODUCT NAME : HELMET ");
-        jPanel2.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 1080, -1, -1));
+        jPanel2.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 1090, -1, -1));
 
         jLabel39.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel39.setForeground(new java.awt.Color(255, 255, 255));
         jLabel39.setText("PRODUCT ID: 22311222");
-        jPanel2.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 1110, -1, -1));
+        jPanel2.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 1120, -1, -1));
 
         txtSeller7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller7.setForeground(new java.awt.Color(255, 255, 255));
         txtSeller7.setText("SELLER NAME : SAJOL LEFREY DAWN  ");
-        jPanel2.add(txtSeller7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 1140, -1, -1));
+        jPanel2.add(txtSeller7, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 1150, -1, -1));
 
         jButton12.setBackground(new java.awt.Color(204, 153, 0));
         jButton12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -602,7 +585,7 @@
                 jButton12ActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1180, 220, 60));
+        jPanel2.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1190, 220, 60));
 
         btnAddToCart6.setBackground(new java.awt.Color(51, 51, 255));
         btnAddToCart6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -614,7 +597,7 @@
                 btnAddToCart6Performed(evt);
             }
         });
-        jPanel2.add(btnAddToCart6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1260, 230, 60));
+        jPanel2.add(btnAddToCart6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 1260, 220, 60));
 
         jLabel40.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/chain1.png"))); // NOI18N
         jPanel2.add(jLabel40, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 890, -1, -1));
@@ -622,17 +605,17 @@
         jLabel41.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel41.setForeground(new java.awt.Color(255, 255, 255));
         jLabel41.setText("PRODUCT NAME : CARBURATOR");
-        jPanel2.add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 1090, -1, -1));
+        jPanel2.add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 1090, -1, -1));
 
         jLabel42.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel42.setForeground(new java.awt.Color(255, 255, 255));
         jLabel42.setText("PRODUCT ID: 562311222");
-        jPanel2.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 1120, -1, -1));
+        jPanel2.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 1120, -1, -1));
 
         txtSeller8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtSeller8.setForeground(new java.awt.Color(255, 255, 255));
         txtSeller8.setText("SELLER NAME : SAJOL LEFREY DAWN  ");
-        jPanel2.add(txtSeller8, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 1150, -1, -1));
+        jPanel2.add(txtSeller8, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 1150, -1, -1));
 
         jButton15.setBackground(new java.awt.Color(204, 153, 0));
         jButton15.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -643,19 +626,7 @@
                 jButton15ActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton15, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 1190, 220, 60));
-
-        btnAddToCart7.setBackground(new java.awt.Color(51, 51, 255));
-        btnAddToCart7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnAddToCart7.setForeground(new java.awt.Color(255, 255, 255));
-        btnAddToCart7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
-        btnAddToCart7.setText("ADD TO CART ");
-        btnAddToCart7.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAddToCart7Performed(evt);
-            }
-        });
-        jPanel2.add(btnAddToCart7, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 1270, 230, 60));
+        jPanel2.add(jButton15, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 1190, 230, 60));
 
         jLabel44.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/electronic.png"))); // NOI18N
         jLabel44.setText("jLabel44");
@@ -687,26 +658,106 @@
         });
         jPanel2.add(jButton16, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 1190, 220, 60));
 
-        btnAddToCart8.setBackground(new java.awt.Color(51, 51, 255));
-        btnAddToCart8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnAddToCart8.setForeground(new java.awt.Color(255, 255, 255));
-        btnAddToCart8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
-        btnAddToCart8.setText("ADD TO CART ");
-        btnAddToCart8.addActionListener(new java.awt.event.ActionListener() {
+        btnAddToCart9.setBackground(new java.awt.Color(51, 51, 255));
+        btnAddToCart9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnAddToCart9.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddToCart9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
+        btnAddToCart9.setText("ADD TO CART ");
+        btnAddToCart9.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAddToCart8Performed(evt);
+                btnAddToCart9Performed(evt);
             }
         });
-        jPanel2.add(btnAddToCart8, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 1270, 230, 60));
+        jPanel2.add(btnAddToCart9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1260, 220, 60));
+
+        btnAddToCart10.setBackground(new java.awt.Color(51, 51, 255));
+        btnAddToCart10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnAddToCart10.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddToCart10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
+        btnAddToCart10.setText("ADD TO CART ");
+        btnAddToCart10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddToCart10Performed(evt);
+            }
+        });
+        jPanel2.add(btnAddToCart10, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 1260, 220, 60));
+
+        btnAddToCart11.setBackground(new java.awt.Color(51, 51, 255));
+        btnAddToCart11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnAddToCart11.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddToCart11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/CART4 (2).png"))); // NOI18N
+        btnAddToCart11.setText("ADD TO CART ");
+        btnAddToCart11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddToCart11Performed(evt);
+            }
+        });
+        jPanel2.add(btnAddToCart11, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 1260, 220, 60));
 
         jScrollPane2.setViewportView(jPanel2);
 
         jScrollPane7.setViewportView(jScrollPane2);
 
-        getContentPane().add(jScrollPane7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 130, 1350, 800));
+        getContentPane().add(jScrollPane7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 130, 1350, 1680));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAddToCart11Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart11Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart11Performed
+
+    private void btnAddToCart10Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart10Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart10Performed
+
+    private void btnAddToCart9Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart9Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart9Performed
+
+    private void jButton16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton16ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton16ActionPerformed
+
+    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton15ActionPerformed
+
+    private void btnAddToCart6Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart6Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart6Performed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void btnAddToCart5Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart5Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart5Performed
+
+    private void SUCKSBTNACTIONPERFORMED(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SUCKSBTNACTIONPERFORMED
+   suks suks = new suks("SUCKS", "211222", "ANNIEL VALLADOLID");
+    suks.setVisible(true);
+ 
+   
+   
+    }//GEN-LAST:event_SUCKSBTNACTIONPERFORMED
+
+    private void btnAddToCart4Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart4Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart4Performed
+
+    private void btnAddToCart3Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart3Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart3Performed
+
+    private void btnAddToCart1Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart1Performed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddToCart1Performed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton7ActionPerformed
 
     private void CapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CapActionPerformed
         Cap Cap = new Cap("Cap", "1150001","JHANJHAN G TORREON");
@@ -815,57 +866,12 @@
         form.setVisible(true);
     }//GEN-LAST:event_OrderButtonPerformanced
 
-    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton7ActionPerformed
+    private void kopsBtnActinPerformedo(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kopsBtnActinPerformedo
+         whites whites = new whites("WHITE SHOES", "212222", "ANNIEL VALLADOLID");
+         whites.setVisible(true);
+         
 
-    private void btnAddToCart1Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart1Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart1Performed
-
-    private void btnAddToCart2Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart2Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart2Performed
-
-    private void btnAddToCart3Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart3Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart3Performed
-
-    private void btnAddToCart4Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart4Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart4Performed
-
-    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton11ActionPerformed
-
-    private void btnAddToCart5Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart5Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart5Performed
-
-    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton12ActionPerformed
-
-    private void btnAddToCart6Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart6Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart6Performed
-
-    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton15ActionPerformed
-
-    private void btnAddToCart7Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart7Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart7Performed
-
-    private void jButton16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton16ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton16ActionPerformed
-
-    private void btnAddToCart8Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCart8Performed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddToCart8Performed
+    }//GEN-LAST:event_kopsBtnActinPerformedo
              
        public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -902,13 +908,13 @@
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddToCart;
     private javax.swing.JButton btnAddToCart1;
-    private javax.swing.JButton btnAddToCart2;
+    private javax.swing.JButton btnAddToCart10;
+    private javax.swing.JButton btnAddToCart11;
     private javax.swing.JButton btnAddToCart3;
     private javax.swing.JButton btnAddToCart4;
     private javax.swing.JButton btnAddToCart5;
     private javax.swing.JButton btnAddToCart6;
-    private javax.swing.JButton btnAddToCart7;
-    private javax.swing.JButton btnAddToCart8;
+    private javax.swing.JButton btnAddToCart9;
     private javax.swing.JLabel flyingLabel;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;

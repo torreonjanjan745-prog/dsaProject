@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package commerce;
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author Samsung
@@ -29,36 +29,40 @@ public class login extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        userTxt = new javax.swing.JTextField();
-        userPassword = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel10 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        userPassword = new javax.swing.JPasswordField();
+        userTxt = new javax.swing.JTextField();
+        jCheckBox1 = new javax.swing.JCheckBox();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
 
         jLabel1.setText("jLabel1");
+
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/LOGS.jpg"))); // NOI18N
+
+        jPanel1.setCursor(new java.awt.Cursor(java.awt.Cursor.NW_RESIZE_CURSOR));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/BACKFROUND.jpg"))); // NOI18N
+        jLabel10.setText("jLabel10");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Username : ");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 89, -1, -1));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("Password : ");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 145, -1, -1));
-
-        userTxt.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        getContentPane().add(userTxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(128, 90, 240, 30));
-        getContentPane().add(userPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(128, 142, 240, 30));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("LOG IN OUR ACCOUNT");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 30, 410, -1));
 
         jButton1.setBackground(new java.awt.Color(0, 102, 255));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -69,36 +73,127 @@ public class login extends javax.swing.JFrame {
                 BtnLoginPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 358, -1));
+        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 280, 358, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("LOG IN OUR ACCOUNT");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 310, -1));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setText("Don't Have An Account ? Create Accont");
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 240, 270, -1));
+
+        userPassword.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jPanel2.add(userPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 150, 240, 30));
+
+        userTxt.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        userTxt.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jPanel2.add(userTxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 100, 240, 30));
 
         jCheckBox1.setBackground(new java.awt.Color(0, 0, 0));
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jCheckBox1.setForeground(new java.awt.Color(255, 255, 255));
         jCheckBox1.setText("Show Password");
-        getContentPane().add(jCheckBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, 150, -1));
+        jPanel2.add(jCheckBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 190, 150, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("Don't Have An Account ? Create Accont");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 220, 270, -1));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setText("Password : ");
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 150, -1, -1));
 
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/LOGS.jpg"))); // NOI18N
-        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 400, 330));
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Username : ");
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 100, -1, -1));
 
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/usesd.png"))); // NOI18N
-        jLabel7.setText("jLabel7");
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 100, 60, 20));
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/commerce/BACKFROUND.jpg"))); // NOI18N
+        jLabel8.setText("jLabel8");
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 10, 800, 340));
+
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 690, 360));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnLoginPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLoginPerformed
-        // TODO add your handling code here:
+{
+    String tawag = userTxt.getText().trim();
+    String pass = new String(userPassword.getPassword()).trim();
+
+    // 1. CHECK KUNG EMPTY
+    if (tawag.isEmpty() || pass.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please Enter Username and Password!");
+        return;
+    }
+
+    // 2. I-HASH ANG GI-TYPE SA LOGIN
+    // Ayaw i-compare ang 22222222 sa hash, i-hash sa una ang 22222222
+    String hashedInput = hashPassword(pass);
+    if (hashedInput == null) {
+        JOptionPane.showMessageDialog(this, "Failed to secure password!");
+        return;
+    }
+
+    // 3. PANGITAA SA DATABASE ANG USERNAME
+    String sql = "SELECT full_name, username, email, password FROM accounts WHERE username = ?";
+    try (java.sql.Connection con = database.connect()) {
+        if (con == null) {
+            JOptionPane.showMessageDialog(this, "DATABASE CONNECTION FAILED!");
+            return;
+        }
+        try (java.sql.PreparedStatement pst = con.prepareStatement(sql)) {
+            pst.setString(1, tawag);
+            try (java.sql.ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    // Nakit-an ang username, kuhaa ang hash nga na-save sa Register
+                    String fullNameSaDB = rs.getString("full_name");
+                    String hashedSaDB = rs.getString("password");
+
+                    // 4. COMPARE HASH SA HASH - DILI PLAIN SA HASH
+                    if (hashedInput.equals(hashedSaDB)) {
+                        JOptionPane.showMessageDialog(this, "WELCOME BACK " + fullNameSaDB + "!\n\nLOGIN SUCCESSFULLY!");
+                        userTxt.setText("");
+                        userPassword.setText("");
+
+                           sHOP sHOP = new sHOP();
+                           sHOP.setVisible(true);
+
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Wrong Password! Try Again.");
+                        userTxt.setText("");
+                        userPassword.requestFocus();
+                    }
+                } else {
+                    // Wala nakit-an ang username
+                    JOptionPane.showMessageDialog(this, "Username Not Found! Please Register First.");
+                    userTxt.requestFocus();
+                }
+            }
+        }
+    } catch (java.sql.SQLException e) {
+        JOptionPane.showMessageDialog(this, "DATABASE ERROR: " + e.getMessage());
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "ERROR: " + e.getMessage());
+    }
+}
+    }
+
+// ==========================================================
+// HASH PASSWORD - KAILANGAN PUD NI SA LOGIN.JAVA!
+// I-PASTE NI SA UBOS SA BUTTON, SA DILI PA ANG LAST }
+// ==========================================================
+private String hashPassword(String password) {
+    try {
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        byte[] passwordBytes = password.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] hashedBytes = digest.digest(passwordBytes);
+        StringBuilder hashedPassword = new StringBuilder();
+        for (byte value : hashedBytes) {
+            hashedPassword.append(String.format("%02x", value & 0xff));
+        }
+        return hashedPassword.toString();
+    } catch (java.security.NoSuchAlgorithmException e) {
+        JOptionPane.showMessageDialog(this, "Unable to secure password: " + e.getMessage());
+        return null;
+    }
+
     }//GEN-LAST:event_BtnLoginPerformed
 
     /**
@@ -140,13 +235,16 @@ public class login extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JTextField userPassword;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPasswordField userPassword;
     private javax.swing.JTextField userTxt;
     // End of variables declaration//GEN-END:variables
 }
